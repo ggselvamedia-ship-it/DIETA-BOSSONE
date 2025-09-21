@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="it">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>DIETA DI BOSS</title>
+  <style>
+:root{
+  --bg:#faf7ef; --ink:#0f1412; --accent:#1b5e20; --muted:#616564; --card:#ffffff; --border:#e7e1d6;
+  --shadow: 0 8px 24px rgba(0,0,0,.06);
+}
+html,body{
+  margin:0; padding:0; background: var(--bg); color:var(--ink);
+  font-family:-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,Helvetica,Arial,sans-serif;
+  -webkit-text-size-adjust:100%; color-scheme: only light;
+}
+header{ position:sticky; top:0; z-index:10; background:linear-gradient(90deg,#2e7d32,#1b5e20); color:#fff; padding:16px; box-shadow:var(--shadow); }
+h1{ margin:0; font-size:22px; font-weight:900; letter-spacing:1px; text-transform:uppercase; }
+.container{ max-width:920px; margin:0 auto; padding:14px; }
+.card{ background:var(--card); border:2px solid var(--border); border-radius:16px; padding:16px; margin:12px 0; box-shadow:var(--shadow); }
+.toolbar{ display:flex; justify-content:space-between; align-items:center; gap:10px; flex-wrap:wrap; }
+.btn{ background:#e8f5e9; color:#1b5e20; border:0; border-radius:12px; padding:10px 14px; font-weight:900; text-transform:uppercase; letter-spacing:.6px; cursor:pointer; }
+.date{ font-size:22px; font-weight:900; text-transform:uppercase; letter-spacing:1px; }
+.phase{ color:#1b5e20; font-weight:800; text-transform:uppercase; letter-spacing:.6px; }
+.grid{ display:grid; grid-template-columns:repeat(2,1fr); gap:12px; }
+@media(max-width:720px){ .grid{ grid-template-columns:1fr; } }
+.row{ display:flex; align-items:center; justify-content:space-between; padding:12px 14px; border:2px solid var(--border); border-radius:12px; background:#fffdf8; font-size:20px; font-weight:800; text-transform:uppercase; letter-spacing:.5px; }
+.pill{ display:inline-block; background:#eef7f0; color:#124a2b; border-radius:999px; padding:4px 8px; font-size:12px; font-weight:900; margin-left:8px; }
+.check{ display:flex; align-items:center; gap:10px; margin-top:10px; }
+.check input{ width:24px; height:24px; }
+.list .item{ display:flex; justify-content:space-between; align-items:center; padding:10px 6px; border-bottom:1px dashed var(--border); }
+.item strong{ text-transform:uppercase; }
+footer{ text-align:center; color: var(--muted); padding:26px 0 40px; }
+</style>
+</head>
+<body>
+  <header><h1>DIETA DI BOSS</h1></header>
+  <div class="container">
+    <div class="card">
+      <div class="toolbar" style="margin-bottom:8px;">
+        <button id="prevBtn" class="btn">◀ PRECEDENTE</button>
+        <div>
+          <div id="dateTitle" class="date">—</div>
+          <div id="phase" class="phase">—</div>
+        </div>
+        <button id="nextBtn" class="btn">SUCCESSIVO ▶</button>
+      </div>
+      <div class="grid">
+        <div class="row">HILL’S <span><span id="hills">-</span> <span class="pill">GRAMMI</span></span></div>
+        <div class="row">FARMINA POLLO <span><span id="fpollo">-</span> <span class="pill">GRAMMI</span></span></div>
+        <div class="row">FARMINA PESCE <span><span id="fpesce">-</span> <span class="pill">GRAMMI</span></span></div>
+        <div class="row">UMIDO <span><span id="umido">-</span> <span class="pill">GRAMMI</span></span></div>
+      </div>
+      <div class="check">
+        <input type="checkbox" id="doneCheck">
+        <label for="doneCheck"><strong>SEGNA COME FATTO</strong></label>
+        <span id="doneInfo" style="color:#616564;"></span>
+      </div>
+    </div>
+    <div class="card">
+      <h2 style="margin:0 0 8px 0; text-transform:uppercase;">Calendario</h2>
+      <div class="list" id="list"></div>
+    </div>
+  </div>
+  <footer>© DIETA DI BOSS</footer>
+  <script>
+const SCHEDULE = [{"data": "2025-09-25", "fase": "FASE 1 (POLLO)", "hills": 180.0, "farmina_pollo": 60.0, "farmina_pesce": 0.0, "umido": 400}, {"data": "2025-09-26", "fase": "FASE 1 (POLLO)", "hills": 270.0, "farmina_pollo": 90.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-09-27", "fase": "FASE 1 (POLLO)", "hills": 180.0, "farmina_pollo": 180.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-09-28", "fase": "FASE 1 (POLLO)", "hills": 180.0, "farmina_pollo": 180.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-09-29", "fase": "FASE 1 (POLLO)", "hills": 60.0, "farmina_pollo": 180.0, "farmina_pesce": 0.0, "umido": 400}, {"data": "2025-09-30", "fase": "FASE 1 (POLLO)", "hills": 90.0, "farmina_pollo": 270.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-01", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-02", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-03", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 240.0, "farmina_pesce": 0.0, "umido": 400}, {"data": "2025-10-04", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-05", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-06", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-07", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 240.0, "farmina_pesce": 0.0, "umido": 400}, {"data": "2025-10-08", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-09", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-10", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-11", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-12", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 240.0, "farmina_pesce": 0.0, "umido": 400}, {"data": "2025-10-13", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-14", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-15", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-16", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 360.0, "farmina_pesce": 0.0, "umido": 0}, {"data": "2025-10-17", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 240.0, "farmina_pesce": 0.0, "umido": 400}, {"data": "2025-10-18", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 270.0, "farmina_pesce": 90.0, "umido": 0}, {"data": "2025-10-19", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 180.0, "farmina_pesce": 180.0, "umido": 0}, {"data": "2025-10-20", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 90.0, "farmina_pesce": 270.0, "umido": 0}, {"data": "2025-10-21", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 36.0, "farmina_pesce": 324.0, "umido": 0}, {"data": "2025-10-22", "fase": "FASE 1 (POLLO)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-10-23", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 240.0, "umido": 400}, {"data": "2025-10-24", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-10-25", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-10-26", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-10-27", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 240.0, "umido": 400}, {"data": "2025-10-28", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-10-29", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-10-30", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-10-31", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 240.0, "umido": 400}, {"data": "2025-11-01", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-02", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-03", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-04", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 240.0, "umido": 400}, {"data": "2025-11-05", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-06", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-07", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-08", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-09", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 240.0, "umido": 400}, {"data": "2025-11-10", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-11", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-12", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-13", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-14", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 240.0, "umido": 400}, {"data": "2025-11-15", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-16", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-17", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-18", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}, {"data": "2025-11-19", "fase": "FASE 2 (PESCE)", "hills": 0.0, "farmina_pollo": 0.0, "farmina_pesce": 360.0, "umido": 0}];
+const qs = s => document.querySelector(s);
+function fmtDate(iso) {
+  const d = new Date(iso + "T12:00:00");
+  return new Intl.DateTimeFormat('it-IT', { weekday:'long', day:'2-digit', month:'long', year:'numeric' }).format(d).toUpperCase();
+}
+function grams(v) {
+  const n = Number(v||0);
+  return n>0 ? n + " G" : "-";
+}
+function setDone(k, v) { try{ localStorage.setItem("done_"+k, v?"1":"0"); }catch(e){} }
+function getDone(k) { try{ return localStorage.getItem("done_"+k)==="1"; }catch(e){ return false; } }
+
+let idx = 0;
+const todayISO = new Date().toISOString().slice(0,10);
+const ti = SCHEDULE.findIndex(x => x.data === todayISO);
+if (ti >= 0) idx = ti;
+
+function render() {
+  const it = SCHEDULE[idx] || SCHEDULE[0];
+  qs("#dateTitle").textContent = fmtDate(it.data);
+  qs("#phase").textContent = it.fase || "";
+  qs("#hills").textContent = grams(it.hills);
+  qs("#fpollo").textContent = grams(it.farmina_pollo);
+  qs("#fpesce").textContent = grams(it.farmina_pesce);
+  qs("#umido").textContent = grams(it.umido);
+
+  const k = it.data;
+  const done = getDone(k);
+  qs("#doneCheck").checked = done;
+  qs("#doneInfo").textContent = done ? "(COMPLETATO)" : "";
+
+  const list = qs("#list"); list.innerHTML = "";
+  SCHEDULE.forEach(s => {
+    const item = document.createElement("div"); item.className = "item";
+    const left = document.createElement("div");
+    const t = document.createElement("strong"); t.textContent = fmtDate(s.data);
+    const details = document.createElement("div"); details.style.marginTop = "6px";
+    const pills = [];
+    if (Number(s.hills)>0) pills.push("HILL’S " + s.hills + " G");
+    if (Number(s.farmina_pollo)>0) pills.push("FARMINA POLLO " + s.farmina_pollo + " G");
+    if (Number(s.farmina_pesce)>0) pills.push("FARMINA PESCE " + s.farmina_pesce + " G");
+    if (Number(s.umido)>0) pills.push("UMIDO " + s.umido + " G");
+    details.textContent = pills.join(" · ");
+    left.appendChild(t); left.appendChild(details);
+
+    const right = document.createElement("div");
+    const cb = document.createElement("input"); cb.type="checkbox"; cb.checked=getDone(s.data);
+    cb.onchange = () => { setDone(s.data, cb.checked); if (s.data === (SCHEDULE[idx]||{}).data) render(); };
+    right.appendChild(cb);
+
+    item.appendChild(left); item.appendChild(right);
+    list.appendChild(item);
+  });
+}
+
+document.addEventListener("DOMContentLoaded", () => {
+  qs("#prevBtn").onclick = () => { if (idx>0) { idx--; render(); } };
+  qs("#nextBtn").onclick = () => { if (idx<SCHEDULE.length-1) { idx++; render(); } };
+  qs("#doneCheck").onchange = (e) => { const it = SCHEDULE[idx] || SCHEDULE[0]; setDone(it.data, e.target.checked); render(); };
+  render();
+});
+</script>
+  <script>
+    if ('serviceWorker' in navigator) { navigator.serviceWorker.register('./sw.js?v=4STYLE'); }
+  </script>
+</body>
+</html>

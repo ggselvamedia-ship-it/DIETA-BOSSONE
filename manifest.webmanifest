@@ -1,0 +1,9 @@
+{
+  "name": "DIETA DI BOSS",
+  "short_name": "Dieta BOSS",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#faf7ef",
+  "theme_color": "#1b5e20",
+  "icons": []
+}
